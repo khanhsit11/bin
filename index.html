@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Mastery & Network Data Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Fira Code', monospace;
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #475569;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.3rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #64748b;
+        }
+
+        .sidebar-link {
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-link.active {
+            background-color: #f1f5f9;
+            color: #2563eb;
+            border-left-color: #2563eb;
+        }
+
+        .card {
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Mobile Nav -->
+    <div class="lg:hidden bg-white border-b p-4 sticky top-0 z-50 flex justify-between items-center">
+        <h1 class="font-bold text-blue-600">SQL Guide</h1>
+        <button id="menuBtn" class="p-2 text-slate-600"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out lg:sticky lg:h-screen">
+            <div class="p-6">
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <i class="fas fa-database text-white"></i>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight">SQL Mastery</h2>
+                </div>
+                
+                <nav class="space-y-1 overflow-y-auto max-h-[calc(100vh-120px)]">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 ml-3">Cơ bản</p>
+                    <a href="#intro" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100">Giới thiệu</a>
+                    <a href="#ddl" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100">Định nghĩa (DDL)</a>
+                    <a href="#dml" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100">Thao tác (DML)</a>
+                    
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-6 mb-2 ml-3">Truy vấn nâng cao</p>
+                    <a href="#joins" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100">Kết hợp (Joins)</a>
+                    <a href="#aggregate" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100">Hàm gộp & Gom nhóm</a>
+                    
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-6 mb-2 ml-3">Chuyên sâu</p>
+                    <a href="#network" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100 text-blue-600 font-bold">Phân tích Network</a>
+                    <a href="#scheduled" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100 text-blue-600 font-bold">Scheduled Queries</a>
+                    
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-6 mb-2 ml-3">Công cụ</p>
+                    <a href="#cheatsheet" class="sidebar-link block py-2 px-3 rounded-md text-sm font-medium hover:bg-slate-100">Quick Cheatsheet</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 overflow-auto">
+            <div class="max-w-4xl mx-auto p-6 lg:p-12">
+                
+                <!-- Intro Section -->
+                <section id="intro" class="mb-16">
+                    <h1 class="text-4xl font-extrabold text-slate-900 mb-4">Hướng dẫn SQL Chi tiết</h1>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        Chào mừng bạn quay trở lại với lộ trình học SQL. Tài liệu này cung cấp các cú pháp chuẩn cùng với các ví dụ thực tế về xử lý dữ liệu UDP và tự động hóa báo cáo.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl">
+                            <i class="fas fa-terminal text-blue-600 mb-2"></i>
+                            <h3 class="font-bold text-blue-900">Truy vấn nhanh</h3>
+                            <p class="text-sm text-blue-700">Tối ưu hóa tốc độ lọc dữ liệu lớn.</p>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-100 p-4 rounded-xl">
+                            <i class="fas fa-network-wired text-purple-600 mb-2"></i>
+                            <h3 class="font-bold text-purple-900">Dữ liệu Mạng</h3>
+                            <p class="text-sm text-purple-700">Xử lý Log UDP và JSON phức tạp.</p>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-100 p-4 rounded-xl">
+                            <i class="fas fa-clock text-orange-600 mb-2"></i>
+                            <h3 class="font-bold text-orange-900">Tự động hóa</h3>
+                            <p class="text-sm text-orange-700">Thiết lập lịch trình chạy truy vấn.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DDL Section -->
+                <section id="ddl" class="mb-16 scroll-mt-20">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-slate-200 text-slate-700 text-xs font-bold px-2 py-1 rounded">CƠ BẢN</span>
+                        <h2 class="text-2xl font-bold">Data Definition Language (DDL)</h2>
+                    </div>
+                    <p class="text-slate-600 mb-4">Dùng để định nghĩa cấu trúc cơ sở dữ liệu (Database, Table, Index).</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">1. Tạo bảng (CREATE TABLE)</h4>
+                            <div class="code-block">
+                                <span class="copy-btn">Copy</span>
+                                <pre><code>CREATE TABLE network_logs (
+    id INT PRIMARY KEY,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    protocol VARCHAR(10), -- VD: 'UDP', 'TCP'
+    source_ip VARCHAR(45),
+    payload_size INT,
+    raw_data JSON
+);</code></pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">2. Sửa cấu trúc (ALTER TABLE)</h4>
+                            <div class="code-block">
+                                <span class="copy-btn">Copy</span>
+                                <pre><code>ALTER TABLE network_logs ADD COLUMN destination_port INT;
+ALTER TABLE network_logs MODIFY COLUMN protocol VARCHAR(20);</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DML Section -->
+                <section id="dml" class="mb-16 scroll-mt-20">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded">THAO TÁC</span>
+                        <h2 class="text-2xl font-bold">Data Manipulation Language (DML)</h2>
+                    </div>
+                    
+                    <div class="bg-white border rounded-xl overflow-hidden shadow-sm mb-6">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 border-b">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold">Lệnh</th>
+                                    <th class="px-4 py-3 font-semibold">Mô tả</th>
+                                    <th class="px-4 py-3 font-semibold">Ví dụ nhanh</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-blue-600 font-bold">SELECT</td>
+                                    <td class="px-4 py-3">Lấy dữ liệu</td>
+                                    <td class="px-4 py-3 font-mono text-xs">SELECT * FROM logs</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-blue-600 font-bold">INSERT</td>
+                                    <td class="px-4 py-3">Thêm dữ liệu</td>
+                                    <td class="px-4 py-3 font-mono text-xs">INSERT INTO logs (...) VALUES (...)</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-blue-600 font-bold">UPDATE</td>
+                                    <td class="px-4 py-3">Cập nhật</td>
+                                    <td class="px-4 py-3 font-mono text-xs">UPDATE logs SET status = 'read'</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-red-600 font-bold">DELETE</td>
+                                    <td class="px-4 py-3">Xóa dữ liệu</td>
+                                    <td class="px-4 py-3 font-mono text-xs">DELETE FROM logs WHERE id = 1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Network Section -->
+                <section id="network" class="mb-16 scroll-mt-20 border-l-4 border-blue-500 pl-6">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i class="fas fa-network-wired text-blue-500"></i>
+                        Phân tích Dữ liệu Mạng (UDP Analysis)
+                    </h2>
+                    <p class="text-slate-600 mb-6">Đối với các gói tin UDP thường được lưu dưới dạng chuỗi hex hoặc JSON, chúng ta sử dụng các hàm trích xuất đặc thù.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-900 rounded-lg text-slate-300">
+                            <p class="text-xs text-slate-500 mb-2 uppercase">// Truy vấn trích xuất thông tin từ JSON Log</p>
+                            <pre class="font-mono text-sm"><code>SELECT 
+    timestamp,
+    JSON_EXTRACT_SCALAR(raw_data, '$.header.src_port') as port,
+    JSON_EXTRACT_SCALAR(raw_data, '$.payload.type') as type,
+    SUM(payload_size) OVER(ORDER BY timestamp) as cumulative_traffic
+FROM `project.dataset.udp_raw_table`
+WHERE protocol = 'UDP' 
+  AND timestamp >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR);</code></pre>
+                        </div>
+                        <div class="bg-amber-50 border-l-4 border-amber-400 p-4">
+                            <p class="text-sm text-amber-800">
+                                <strong>Mẹo:</strong> Khi phân tích UDP, hãy luôn lọc theo <code>timestamp</code> trước để giảm chi phí quét dữ liệu (scan cost) trên các nền tảng như BigQuery.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scheduled Queries Section -->
+                <section id="scheduled" class="mb-16 scroll-mt-20">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <i class="fas fa-robot text-indigo-500"></i>
+                        Tự động hóa với Scheduled Queries
+                    </h2>
+                    <p class="text-slate-600 mb-6">Thay vì chạy tay mỗi ngày, hãy thiết lập truy vấn định kỳ để tổng hợp báo cáo lưu lượng mạng.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border p-5 rounded-xl bg-white shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Bước 1: Viết Query Tổng hợp</h4>
+                            <p class="text-sm text-slate-500 mb-4">Lấy dữ liệu của ngày hôm qua và insert vào bảng báo cáo.</p>
+                            <div class="code-block text-xs">
+                                <pre><code>INSERT INTO `report_daily`
+SELECT 
+  DATE(timestamp) as day,
+  source_ip,
+  COUNT(*) as total_packets
+FROM `raw_logs`
+WHERE DATE(timestamp) = DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY)
+GROUP BY 1, 2;</code></pre>
+                            </div>
+                        </div>
+                        <div class="border p-5 rounded-xl bg-white shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Bước 2: Cấu hình Lịch</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Tần suất: Hàng ngày (Daily)</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Thời gian: 02:00 AM</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Write Preference: APPEND</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Notification: Gửi Email nếu lỗi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cheatsheet Section -->
+                <section id="cheatsheet" class="mb-16 scroll-mt-20">
+                    <h2 class="text-2xl font-bold mb-6">SQL Quick Cheatsheet</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="card bg-white p-4 border rounded-lg hover:shadow-md">
+                            <h4 class="font-bold text-blue-600 mb-2">Lọc dữ liệu</h4>
+                            <ul class="text-sm space-y-1 text-slate-600">
+                                <li><code>WHERE col LIKE 'abc%'</code> (Bắt đầu với)</li>
+                                <li><code>WHERE col IN (1, 2, 3)</code> (Trong tập hợp)</li>
+                                <li><code>WHERE col IS NULL</code> (Rỗng)</li>
+                            </ul>
+                        </div>
+                        <div class="card bg-white p-4 border rounded-lg hover:shadow-md">
+                            <h4 class="font-bold text-blue-600 mb-2">Sắp xếp & Giới hạn</h4>
+                            <ul class="text-sm space-y-1 text-slate-600">
+                                <li><code>ORDER BY timestamp DESC</code></li>
+                                <li><code>LIMIT 10 OFFSET 5</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="border-t pt-8 text-center text-slate-400 text-sm">
+                    <p>© 2025 SQL Mastery Guide - Optimized for Network Analysis & Automation</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Copy to clipboard logic
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.nextElementSibling.innerText;
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                const originalText = btn.innerText;
+                btn.innerText = 'Copied!';
+                btn.style.background = '#10b981';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = '#475569';
+                }, 2000);
+            });
+        });
+
+        // Mobile Menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Close sidebar when clicking link on mobile
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+                
+                // Active link highlighting
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Initial active link based on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
